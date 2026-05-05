@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tap to Earn - Smart Airdrop</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            margin: 0;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .score-container {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #f1c40f;
+            text-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+        }
+
+        .coin-button {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, #f1c40f, #d4ac0d);
+            border-radius: 50%;
+            border: 8px solid #b7950b;
+            box-shadow: 0 0 30px rgba(241, 196, 15, 0.6);
+            cursor: pointer;
+            transition: transform 0.1s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 80px;
+            user-select: none;
+        }
+
+        .coin-button:active {
+            transform: scale(0.9);
+        }
+
+        .ad-section {
+            margin-top: 30px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            width: 80%;
+        }
+
+        .btn-ad {
+            background-color: #e74c3c;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="score-container">
+        Score: <span id="score">0</span>
+    </div>
+
+    <div class="coin-button" onclick="increaseScore()">
+        🪙
+    </div>
+
+    <div class="ad-section">
+        <h3>Watch Ads to Earn Extra</h3>
+        <p>নিচের বাটনে ক্লিক করে অ্যাড দেখুন</p>
+        
+        <button class="btn-ad" onclick="showMyAd()">Watch Ad</button>
+    </div>
+
+    <script src='//libtl.com/sdk.js' data-zone='10967741' data-sdk='show_10967741'></script>
+
+    <script>
+        let count = 0;
+        const scoreDisplay = document.getElementById('score');
+
+        function increaseScore() {
+            count += 1;
+            scoreDisplay.innerText = count;
+            
+            // ভাইব্রেশন ইফেক্ট (মোবাইলের জন্য)
+            if (navigator.vibrate) {
+                navigator.vibrate(50);
+            }
+        }
+
+        function showMyAd() {
+            // SDK লোড হলে এটি অ্যাড দেখাবে
+            if (typeof show_10967741 === 'function') {
+                show_10967741().then(() => {
+                    alert("অ্যাড দেখার জন্য আপনাকে ৫ পয়েন্ট দেওয়া হলো!");
+                    count += 5;
+                    scoreDisplay.innerText = count;
+                });
+            } else {
+                alert("অ্যাড লোড হচ্ছে, দয়া করে একটু অপেক্ষা করুন।");
+            }
+        }
+    </script>
+</body>
+</html>
